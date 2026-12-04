@@ -1,0 +1,3 @@
+<%@ page contentType="text/html;charset=UTF-8" %><!DOCTYPE html><html><head><title>Register</title><link rel="stylesheet" href="css/style.css"></head><body><main class="panel"><h1>Create Account</h1>
+<% String m=(String)session.getAttribute("message"); if(m!=null){ %><p class="message"><%= m %></p><% session.removeAttribute("message"); } %>
+<form method="post" action="bank"><input type="hidden" name="action" value="register"><label>Name</label><input name="name" required><label>Email</label><input type="email" name="email" required><label>Password (minimum 8 characters)</label><input type="password" name="password" minlength="8" required><button>Register</button></form><p><a href="login.jsp">Back to login</a></p></main></body></html>

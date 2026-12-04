@@ -1,0 +1,9 @@
+<%@ page contentType="text/html;charset=UTF-8" %><%@ page import="java.util.List" %><!DOCTYPE html><html><head><title>Dashboard</title><link rel="stylesheet" href="css/style.css"></head><body><main class="wide">
+<header><h1>Welcome, <%= request.getSession().getAttribute("name") %></h1><form method="post" action="bank"><input type="hidden" name="action" value="logout"><button class="secondary">Logout</button></form></header>
+<% String m=(String)session.getAttribute("message"); if(m!=null){ %><p class="message"><%= m %></p><% session.removeAttribute("message"); } %>
+<section class="balance"><span>Available demo balance</span><strong>₹ <%= request.getAttribute("balance") %></strong></section>
+<section class="grid">
+<div class="card"><h2>Deposit</h2><form method="post" action="bank"><input type="hidden" name="action" value="deposit"><label>Amount (₹)</label><input type="number" name="amount" min="0.01" step="0.01" required><button>Deposit</button></form></div>
+<div class="card"><h2>Withdraw</h2><form method="post" action="bank"><input type="hidden" name="action" value="withdraw"><label>Amount (₹)</label><input type="number" name="amount" min="0.01" step="0.01" required><button>Withdraw</button></form></div>
+<div class="card"><h2>Transfer</h2><form method="post" action="bank"><input type="hidden" name="action" value="transfer"><label>Recipient email</label><input type="email" name="recipient" required><label>Amount (₹)</label><input type="number" name="amount" min="0.01" step="0.01" required><button>Transfer</button></form></div>
+</section><h2>Transaction History</h2><ul><% List<String> h=(List<String>)request.getAttribute("history"); for(int i=h.size()-1;i>=0;i--){ %><li><%= h.get(i) %></li><% } %></ul></main></body></html>
